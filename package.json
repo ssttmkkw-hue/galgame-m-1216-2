@@ -1,0 +1,14 @@
+{
+  "name": "tokyo-blues",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《東京ブルース / Tokyo Blues》序章 + 第一章：纯静态的都市奇幻视觉小说",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/story.test.mjs tests/assets.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "license": "UNLICENSED"
+}

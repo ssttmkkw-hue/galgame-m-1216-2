@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>東京ブルース / Tokyo Blues</title>
+<meta name="claude:search" content="《東京ブルース》序章与第一章：一部中文都市奇幻视觉小说。玩家与只有自己听得懂的黑猫魔女玛格丽特共享一年的生命，在深夜东京走访路口、便利店与河边，收集线索与共同回忆。蓝调夜景、手绘风 SVG 立绘、合成配乐，支持存档、回退、手账与文本历史，手机和桌面均可游玩。">
+<meta name="description" content="《東京ブルース / Tokyo Blues》——与黑猫魔女共享一年生命的都市奇幻视觉小说，序章 + 第一章。">
+<meta name="theme-color" content="#070b1c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1230'/%3E%3Ccircle cx='30' cy='32' r='19' fill='%23f3e8bf'/%3E%3Ccircle cx='39' cy='29' r='17' fill='%230b1230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app" data-screen="title">
+  <main id="stage" class="stage" aria-live="off">
+    <div id="bg" class="bg"><div class="bg-layer"></div><div class="bg-layer"></div></div>
+    <canvas id="weather" class="weather" aria-hidden="true"></canvas>
+    <div id="sprite" class="sprite" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="curtain" class="curtain" aria-hidden="true"></div>
+    <div id="fx" class="fx" aria-hidden="true"></div>
+
+    <header id="hud" class="hud">
+      <button id="moon" class="chip moon-chip" hidden aria-label="契约余日"><span class="moon-icon"></span><span class="moon-text"></span></button>
+      <button id="goal" class="chip goal-chip" hidden aria-label="当前目标，轻触听提醒"><span class="goal-chapter"></span><span class="goal-text"></span></button>
+      <span class="hud-space"></span>
+      <button id="btn-journal" class="chip icon-chip" hidden aria-label="手账">手账</button>
+      <button id="btn-menu" class="chip icon-chip" aria-label="菜单">菜单</button>
+    </header>
+    <div id="hint" class="hint" hidden role="status"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div id="choices" class="choices" hidden></div>
+
+    <section id="textbox" class="textbox" hidden>
+      <div class="tb-inner">
+        <div id="name" class="tb-name"></div>
+        <p id="text" class="tb-text"></p>
+        <span id="next" class="tb-next" aria-hidden="true"></span>
+      </div>
+      <nav class="quick" aria-label="快捷操作">
+        <button data-act="back">回退</button>
+        <button data-act="history">历史</button>
+        <button data-act="auto">自动</button>
+        <button data-act="skip">快进</button>
+        <button data-act="save">存档</button>
+        <button data-act="load">读档</button>
+        <button data-act="settings">设置</button>
+      </nav>
+    </section>
+
+    <div id="card" class="card" hidden></div>
+    <div id="page" class="hand-page" hidden></div>
+  </main>
+
+  <section id="title" class="title-screen">
+    <div class="title-art" id="title-art"></div>
+    <div class="title-body">
+      <p class="title-kicker">都市奇幻 · 视觉小说</p>
+      <h1 class="title-logo"><span lang="ja">東京ブルース</span><small>Tokyo Blues</small></h1>
+      <p class="title-sub">序章「雨夜，二十三点四十分」＋ 第一章「月亏之前」</p>
+      <nav class="title-menu">
+        <button id="t-start" class="btn primary">开始新的故事</button>
+        <button id="t-continue" class="btn" hidden>继续</button>
+        <button id="t-load" class="btn">读取存档</button>
+        <button id="t-settings" class="btn">设置</button>
+        <button id="t-about" class="btn ghost">关于本作</button>
+      </nav>
+      <p class="title-foot">建议佩戴耳机 · 全程约 30 分钟 · 进度自动保存在本机</p>
+    </div>
+  </section>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-backdrop" data-close></div>
+    <section id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <header class="panel-head"><h2 id="panel-title"></h2><button class="panel-close" data-close aria-label="关闭">✕</button></header>
+      <div id="panel-tabs" class="panel-tabs" hidden></div>
+      <div id="panel-body" class="panel-body"></div>
+    </section>
+  </div>
+  <div id="dialog" class="dialog" hidden role="alertdialog" aria-modal="true"></div>
+</div>
+<noscript><p style="color:#fff;padding:2rem">《東京ブルース》需要启用 JavaScript 才能游玩。</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
