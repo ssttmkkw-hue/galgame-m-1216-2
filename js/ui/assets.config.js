@@ -7,8 +7,9 @@ export const ASSETS = {
   bg: {
     // 'store': 'assets/bg/store.webp',
   },
-  // 立绘：键按「形态:姿势:表情」→「形态:表情」→「形态」依次回落
-  // 例如 'witch:neutral'、'cat:sit:flat'、'cat:curl:sleepy'
+  // 立绘：键按「形态:姿势:表情」→「形态:表情」→「形态:姿势」→「形态」依次回落
+  // 例如 'witch:neutral'、'cat:sit:flat'、'cat:curl:sleepy'、'cat:curl'（趴着时的默认图）
+  // 外包立绘的提示词与文件清单见 docs/ART_PROMPTS.md
   sprite: {
     // 'witch:neutral': 'assets/sprite/witch_neutral.webp',
   },
@@ -21,9 +22,15 @@ export const ASSETS = {
 };
 
 export function findSprite(form, pose, face) {
-  return ASSETS.sprite[`${form}:${pose}:${face}`] || ASSETS.sprite[`${form}:${face}`] || ASSETS.sprite[form] || null;
+  const S = ASSETS.sprite;
+  return S[`${form}:${pose}:${face}`] || S[`${form}:${face}`] || S[`${form}:${pose}`] || S[form] || null;
 }
 
 export function findBg(id, tone) {
   return (tone && ASSETS.bg[`${id}:${tone}`]) || ASSETS.bg[id] || null;
+}
+
+/** 所有已配置的图片路径（启动时预加载，避免第一次换表情时闪一下） */
+export function imageFiles() {
+  return [...new Set([...Object.values(ASSETS.sprite), ...Object.values(ASSETS.bg)])];
 }

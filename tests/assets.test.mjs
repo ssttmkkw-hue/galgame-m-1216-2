@@ -8,7 +8,7 @@ import { SaveStore, SLOTS } from '../js/core/save.js';
 import { background, BACKGROUND_IDS } from '../js/ui/art.js';
 import { sprite, uniquify } from '../js/ui/sprites.js';
 import { SFX, BGM_IDS, AMB_IDS, MOTIF_A, MOTIF_B } from '../js/ui/audio.js';
-import { ASSETS, findBg, findSprite } from '../js/ui/assets.config.js';
+import { ASSETS, findBg, findSprite, imageFiles } from '../js/ui/assets.config.js';
 import { buildCompanionContext, renderSystemPrompt, createCompanion, RemoteCompanion, ScriptedCompanion, sanitizeReply } from '../js/core/companion.js';
 import { HeadlessView, play, routePolicy } from './headless.mjs';
 
@@ -82,6 +82,13 @@ test('资源替换接口：默认全空；填了路径就按「形态:姿势:表
     assert.equal(findSprite('cat', 'sit', 'flat'), 'd.webp');
     assert.equal(findSprite('cat', 'sit', 'wide'), null);
     assert.equal(findSprite('witch', 'sit', 'soft'), 'e.webp');
+    // 最小外包套装：每种形态一张，再加一张趴着的猫
+    ASSETS.sprite.cat = 'f.webp';
+    ASSETS.sprite['cat:curl'] = 'g.webp';
+    assert.equal(findSprite('cat', 'sit', 'wide'), 'f.webp');
+    assert.equal(findSprite('cat', 'curl', 'wide'), 'g.webp', '没有对应表情时保持姿势，不要跳回坐姿');
+    assert.equal(findSprite('cat', 'curl', 'sleepy'), 'c.webp');
+    assert.deepEqual(imageFiles().sort(), ['a.webp', 'b.webp', 'c.webp', 'd.webp', 'e.webp', 'f.webp', 'g.webp']);
   } finally {
     for (const k of ['bg', 'sprite']) for (const key of Object.keys(ASSETS[k])) delete ASSETS[k][key];
   }

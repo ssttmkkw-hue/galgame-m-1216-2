@@ -107,6 +107,7 @@ export const c2_morning = [
 
 **替换美术与声音。** 现在的背景、立绘是代码生成的 SVG，音乐与音效是 WebAudio 合成的——都是本项目原创的占位演出。
 拿到正式素材后，在 `js/ui/assets.config.js` 里填路径即可，剧本与引擎不用动。规格见 [`docs/ASSETS.md`](docs/ASSETS.md)。
+立绘外包用的提示词、文件清单与验收标准见 [`docs/ART_PROMPTS.md`](docs/ART_PROMPTS.md)——最少 3 张图就能换掉全部立绘。
 
 **接入 AI 闲聊（可选）。** `js/core/companion.js` 已经准备好人设卡、只含「玩家已看到的事」的上下文，以及失败时回落到剧本台词的逻辑。
 它默认离线。要启用，需要你自己部署一个保管密钥的后端代理，再把代理地址传给 `createCompanion(story, { endpoint })`。

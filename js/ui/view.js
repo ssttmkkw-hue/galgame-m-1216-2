@@ -1,7 +1,7 @@
 // 舞台：把引擎的指令变成画面与声音（背景、立绘、打字机、选项、演出特效、HUD）。
 import { background } from './art.js';
 import { sprite, uniquify } from './sprites.js';
-import { findBg, findSprite } from './assets.config.js';
+import { findBg, findSprite, imageFiles } from './assets.config.js';
 import { Rain } from './weather.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -40,6 +40,7 @@ export class StageView {
     this.bgKey = '';
     this.spriteEl = $('#sprite');
     this.spriteKey = '';
+    this.preloaded = imageFiles().map((src) => Object.assign(new Image(), { src }));
     this.textbox = $('#textbox');
     this.nameEl = $('#name');
     this.textEl = $('#text');
