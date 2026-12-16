@@ -105,7 +105,7 @@ export const c2_morning = [
 把 `chapter1_finale.js` 结尾的 `end()` 换成 `jump('c2_morning')` 即可接上。
 `npm test` 会自动检查新场景的引用、可达性和有没有死路。新的表情、背景或音效 ID 先加进 `registry.js`。
 
-**替换美术与声音。** 现在的背景、立绘是代码生成的 SVG，音乐与音效是 WebAudio 合成的——都是本项目原创的占位演出。
+**替换美术与声音。** 玛格丽特使用三张 AI 生成的透明 WebP 立绘，各姿势共用基础表情。背景与备用立绘由 SVG 绘制，声音由 WebAudio 合成。
 拿到正式素材后，在 `js/ui/assets.config.js` 里填路径即可，剧本与引擎不用动。规格见 [`docs/ASSETS.md`](docs/ASSETS.md)。
 立绘外包用的提示词、文件清单与验收标准见 [`docs/ART_PROMPTS.md`](docs/ART_PROMPTS.md)——最少 3 张图就能换掉全部立绘。
 

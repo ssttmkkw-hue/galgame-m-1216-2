@@ -1,5 +1,6 @@
 // 美术 / 音频 / 可选对话接口的单元测试（不需要浏览器）
 import test from 'node:test';
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import story from '../js/story/index.js';
 import * as REG from '../js/core/registry.js';
@@ -67,8 +68,17 @@ test('音频：剧本用到的每个音效 / BGM / 环境音都有实现', () =>
   assert.equal(MOTIF_B.at(-1)[0] % 12, 9);
 });
 
-test('资源替换接口：默认全空；填了路径就按「形态:姿势:表情」逐级回落', () => {
-  for (const k of ['bg', 'sprite', 'bgm', 'amb', 'sfx']) assert.deepEqual(ASSETS[k], {});
+test('基础立绘：两种形态与蜷睡姿势使用对应的图片', () => {
+  assert.equal(findSprite('witch', 'sit', 'neutral'), 'assets/sprite/witch.webp');
+  assert.equal(findSprite('cat', 'sit', 'neutral'), 'assets/sprite/cat.webp');
+  assert.equal(findSprite('cat', 'curl', 'sleepy'), 'assets/sprite/cat_curl.webp');
+  for (const path of imageFiles()) assert.ok(existsSync(new URL('../' + path, import.meta.url)), path);
+});
+
+test('资源替换接口：按「形态:姿势:表情」逐级回落', () => {
+  const { bg, sprite } = ASSETS;
+  ASSETS.sprite = {};
+  ASSETS.bg = {};
   assert.equal(findBg('store'), null);
   ASSETS.bg['crossing:dusk'] = 'a.webp';
   ASSETS.bg.crossing = 'b.webp';
@@ -90,7 +100,7 @@ test('资源替换接口：默认全空；填了路径就按「形态:姿势:表
     assert.equal(findSprite('cat', 'curl', 'sleepy'), 'c.webp');
     assert.deepEqual(imageFiles().sort(), ['a.webp', 'b.webp', 'c.webp', 'd.webp', 'e.webp', 'f.webp', 'g.webp']);
   } finally {
-    for (const k of ['bg', 'sprite']) for (const key of Object.keys(ASSETS[k])) delete ASSETS[k][key];
+    Object.assign(ASSETS, { bg, sprite });
   }
 });
 

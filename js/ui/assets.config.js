@@ -1,5 +1,5 @@
 // 资源替换接口。
-// 默认全部留空：背景与立绘由 art.js / sprites.js 用 SVG 生成，声音由 audio.js 合成。
+// 使用三张基础立绘，背景由 art.js 生成，声音由 audio.js 合成。
 // 拿到正式素材后，只需在这里填路径（相对 index.html），不必改动剧本与引擎。
 // 详细规格见 docs/ASSETS.md。
 export const ASSETS = {
@@ -11,7 +11,9 @@ export const ASSETS = {
   // 例如 'witch:neutral'、'cat:sit:flat'、'cat:curl:sleepy'、'cat:curl'（趴着时的默认图）
   // 外包立绘的提示词与文件清单见 docs/ART_PROMPTS.md
   sprite: {
-    // 'witch:neutral': 'assets/sprite/witch_neutral.webp',
+    witch: 'assets/sprite/witch.webp',
+    cat: 'assets/sprite/cat.webp',
+    'cat:curl': 'assets/sprite/cat_curl.webp',
   },
   // 音乐 / 环境音 / 音效：键为 registry.js 里的 ID
   bgm: {
