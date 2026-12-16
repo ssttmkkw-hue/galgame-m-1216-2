@@ -52,6 +52,13 @@ const tapStage = (page) => page.locator('#stage').click({ position: { x: 60, y: 
 
 /** 布局检查：不溢出、可点击目标够大 */
 async function checkLayout(page, label) {
+  // 面板、地图有入场动画：等有限时长的动画播完再量位置，否则会量到动画中途
+  await page.evaluate(() => Promise.race([
+    Promise.all(document.getAnimations()
+      .filter((x) => Number.isFinite(x.effect?.getComputedTiming().endTime))
+      .map((x) => x.finished.catch(() => {}))),
+    new Promise((r) => setTimeout(r, 1500)),
+  ]));
   const r = await page.evaluate(() => {
     const vw = innerWidth; const vh = innerHeight;
     const out = [];
