@@ -8,7 +8,8 @@
     "start": "node tools/serve.mjs",
     "test": "node --test tests/story.test.mjs tests/assets.test.mjs",
     "test:e2e": "node tests/e2e.mjs",
-    "test:all": "npm test && npm run test:e2e"
+    "test:all": "npm test && npm run test:e2e",
+    "script": "node tools/export-script.mjs"
   },
   "license": "UNLICENSED"
 }

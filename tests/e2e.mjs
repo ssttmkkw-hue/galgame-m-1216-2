@@ -178,6 +178,12 @@ async function mobileFull(browser) {
     onExplore: async (p, st) => {
       if (st.scene === 'c1_store' && first('store')) { await shot(p, 'm09-store-explore'); await checkLayout(p, '探索选项'); }
       if (st.scene === 'c1_crossing' && first('crossing')) await shot(p, 'm15b-crossing-explore');
+      if (st.scene === 'c1_f1_train' && first('deduce')) {
+        ok((await p.locator('.choice-prompt').textContent()).includes('推理'), '终章前出现推理环节：把线索两两放在一起');
+        ok((await p.locator('.choice').count()) >= 3, '推理环节列出了可以组合的线索');
+        await shot(p, 'm15c-deduce');
+        await checkLayout(p, '推理选项');
+      }
     },
   });
 
@@ -246,11 +252,12 @@ async function mobileFull(browser) {
   // 结尾那一页（手写体）
   s = await drive(page, choose, (x) => x.hand);
   await page.waitForTimeout(500);
-  ok((await page.locator('.hand-line').textContent()) === '给玛格丽特小姐买草莓牛奶。', '结尾悬念：九月十七日的那一页以手写体出现');
+  ok((await page.locator('.hand-line').textContent()) === '给玛格丽特小姐买草莓牛奶。', '结尾悬念：四月二日的那一页以手写体出现');
   await shot(page, 'm19-page');
 
   s = await drive(page, choose);
   ok(s.waiting === 'end', '抵达第一章结尾');
+  ok(['time', 'rain', 'yellow'].includes(await page.evaluate(() => __tb.engine.state.flags.theory)), '推理环节：从得出的小推论里选定了今晚的结论');
   ok(await page.locator('#overlay[data-panel="ending"]').isVisible(), '章节结算面板出现');
   const stats = await page.locator('.stats').textContent();
   ok(stats.includes('7/7'), `仔细调查后线索集齐（${stats.replace(/\s+/g, ' ').trim()}）`);

@@ -138,7 +138,7 @@ test('可选对话接口：上下文只包含玩家已看到的内容，绝不�
   assert.equal(ctx.known.clues.length, 0);
   assert.equal(ctx.player.calledBy, '人类');
   const prompt = renderSystemPrompt(ctx);
-  for (const secret of ['九月十七日', '草莓牛奶 ×1', '17:12', '黄色的小帽子', '蜡笔画']) assert.ok(!prompt.includes(secret), `提示词泄露了：${secret}`);
+  for (const secret of ['四月二日', '草莓牛奶 ×1', '17:12', '黄色的小帽子', '蜡笔画']) assert.ok(!prompt.includes(secret), `提示词泄露了：${secret}`);
   assert.ok(prompt.includes('绝对不要做的事'));
   // 通关后：已知线索进入上下文，称呼也变了
   const done = play(story, routePolicy(['crossing', 'store', 'river']));

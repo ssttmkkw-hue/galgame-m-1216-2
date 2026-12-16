@@ -179,7 +179,7 @@ function room({ tone = 'lamp' } = {}) {
   <!-- 书桌 -->
   <rect x="120" y="712" width="360" height="18" rx="3" fill="${C.furniture}"/><rect x="140" y="730" width="14" height="170" fill="${C.dark}"/><rect x="446" y="730" width="14" height="170" fill="${C.dark}"/>
   <rect x="330" y="730" width="130" height="80" fill="${C.dark}"/><rect x="380" y="766" width="30" height="5" rx="2" fill="${C.frame}"/>
-  <!-- 校样与笔记本 -->
+  <!-- 讲义与笔记本 -->
   <g transform="translate(200 690)"><rect width="110" height="6" fill="#e8ecf8" opacity=".85" transform="rotate(-3)"/><rect y="6" width="112" height="6" fill="#d9dff0" opacity=".85"/><rect y="12" width="108" height="8" fill="#eef1fa" opacity=".9" transform="rotate(1)"/></g>
   <g transform="translate(404 694) rotate(8)"><rect width="62" height="16" rx="2" fill="#6d5aa8"/><rect x="4" y="2" width="54" height="3" fill="#f1e6bd" opacity=".8"/></g>
   <!-- 台灯 -->

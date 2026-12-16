@@ -230,7 +230,7 @@ muted night palette of deep navy and indigo with warm window lights, cinematic, 
 | --- | --- |
 | `crossing:night` | `a quiet Tokyo backstreet pedestrian crossing at midnight, wet asphalt reflecting a red traffic light, a guardrail, a small notice board on a pole, a glowing vending machine, apartment blocks behind` |
 | `crossing:dusk` | `the same quiet pedestrian crossing at dusk under a vivid orange-red sunset sky, dry road, long warm shadows, at the far end of the crossing one tiny blurred overexposed silhouette of a small child in a bright yellow hat, crouching` |
-| `room:morning` | `a small one-room Tokyo apartment in soft morning light, desk with proof sheets and a lamp, a half-open suitcase by the door, window with thin curtains` |
+| `room:morning` | `a small one-room Tokyo apartment in soft morning light, desk with textbooks, a laptop and a lamp, a half-open suitcase by the door, window with thin curtains` |
 | `room:lamp` | `the same small apartment at night lit by one warm desk lamp, city lights outside the window` |
 | `room:dark` | `the same small apartment in the middle of the night with the lights off, pale moonlight through the window` |
 | `store` | `interior of a small fictional Japanese convenience store at night, bright shelves, drinks fridge, checkout counter, no real brand logos` |

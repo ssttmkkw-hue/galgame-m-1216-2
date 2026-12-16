@@ -82,8 +82,27 @@ js/ui/                画面：art.js 背景、sprites.js 立绘、audio.js 声�
   assets.config.js    正式素材的替换入口
 tests/                无头测试与浏览器测试
 tools/serve.mjs       零依赖的本地静态服务器
-docs/                 创作取舍、素材替换说明
+docs/                 创作取舍、完整文稿（SCRIPT.md）、素材替换说明
+tools/export-script.mjs  把剧本导出成 docs/SCRIPT.md
 ```
+
+## 改台词（给写作者）
+
+想通读全文、找出读着别扭的地方：直接看 [`docs/SCRIPT.md`](docs/SCRIPT.md)，那是从剧本导出的完整文稿，
+包含所有分支，不用把每条路线都玩一遍。
+
+要改某一句：SCRIPT.md 里每一场的标题下写着它在哪个文件（都在 `js/story/`）。打开那个文件，搜索那句话，
+**只改引号里的字**就行，不需要懂程序。改完：
+
+```bash
+npm test
+```
+
+```bash
+npm run script
+```
+
+第一条确认没有改坏，第二条更新 SCRIPT.md。
 
 ## 后续扩展
 

@@ -62,7 +62,7 @@ export function summary(s) {
       memories: Object.keys(journal.memories).filter((k) => !s.seen.memories.includes(k)).length,
       notes: Object.keys(journal.notes).filter((k) => !s.seen.notes.includes(k)).length,
     },
-    questions: ['那场事故，究竟发生在傍晚，还是雨夜？', '路中间那个戴黄帽子的孩子是谁？', '九月十七日的我，为什么已经在写她的名字？'],
+    questions: ['那场事故，究竟发生在傍晚，还是雨夜？', '路中间那个戴黄帽子的孩子是谁？', '四月二日的我，为什么已经在写她的名字？'],
   };
 }
 
